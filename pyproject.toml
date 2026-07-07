@@ -1,0 +1,36 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "llm-circuit-breaker"
+version = "0.1.0"
+description = "Async circuit breaker with retry, exponential backoff, and error classification for LLM, voice, and HTTP API calls."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Emiliano Gallardo" }]
+keywords = ["circuit-breaker", "resilience", "retry", "backoff", "async", "llm", "openai", "voice-agent", "reliability"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Framework :: AsyncIO",
+    "Topic :: Software Development :: Libraries",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0", "pytest-asyncio>=0.21"]
+
+[project.urls]
+Homepage = "https://github.com/emilianogallardov/llm-circuit-breaker"
+Repository = "https://github.com/emilianogallardov/llm-circuit-breaker"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/llm_circuit_breaker"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
